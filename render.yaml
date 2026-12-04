@@ -1,0 +1,13 @@
+# Render free-tier deploy for the Dark Times Discord bot.
+# A Discord bot is a background worker, not a website — it has no port.
+services:
+  - type: worker
+    name: dark-times-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.12.0
